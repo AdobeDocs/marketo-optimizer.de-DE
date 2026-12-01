@@ -18,16 +18,16 @@ topic_v2:
     internal-label: Optimization
   - id: e0eb8757-182f-49f3-94a4-1587d16f5094
     internal-label: Personalization
-source-git-commit: 8c2e4b17decc42fe5efe36f5bd50ebceacb5d8a1
+source-git-commit: 2c26dd06e5aad24308b3220ab2e276fbe8773730
 workflow-type: tm+mt
-source-wordcount: '2734'
+source-wordcount: '2830'
 ht-degree: 8%
 ---
 # Erstellen von E-Mails und Hinzufügen zu Journeys
 
-[!DNL Adobe Marketo Optimizer] bietet B2B-Marketing-Experten ein modernes, unternehmenstaugliches Erlebnis für E-Mail-Erstellung und -Versand, sodass Sie E-Mails aus Ihren Programmen und Journey erstellen, veröffentlichen und senden können.
+[!DNL Adobe Marketo Optimizer] bietet B2B-Marketern ein modernes, für Unternehmen geeignetes Erlebnis zum Erstellen und Versenden von E-Mails, damit Sie E-Mails aus Ihren Programmen und Journeys erstellen, veröffentlichen und senden können.
 
-E-Mails sind eigenständige Assets, sodass Sie keine Journey benötigen, um eine zu erstellen. [Erstellen Sie eine E](#create-email-from-programs)Mail in einem Programm oder einem seiner Ordner, [veröffentlichen Sie sie](#publish-email) wenn sie bereit ist, und [&#x200B; Sie sie dann von einer beliebigen Journey in diesem Programm](#add-email-from-journey).
+E-Mails sind eigenständige Assets, sodass Sie keine Journey benötigen, um eine zu erstellen. [Erstellen Sie eine E-Mail](#create-email-from-programs) innerhalb eines Programms oder eines seiner Ordner, [veröffentlichen Sie sie](#publish-email), wenn sie bereit ist, und [senden Sie sie dann von einer beliebigen Journey in diesem Programm](#add-email-from-journey).
 
 ## E-Mail-Lebenszyklus {#lifecycle}
 
@@ -37,9 +37,9 @@ Eine E-Mail befindet sich immer in einem der folgenden Status:
 | ----- | ----------- |
 | **Entwurf** | Jede neue E-Mail beginnt als Entwurf, der mit einem roten Umschlagsymbol in der Programmstruktur angezeigt wird. Sie können die Eigenschaften, Aktionen und Inhalte bearbeiten und personalisieren, analysieren, umbenennen oder löschen. |
 | **Veröffentlicht** | Eine veröffentlichte E-Mail ist gesperrt und kann gesendet werden. Sie wird mit einem grünen Umschlagsymbol angezeigt. Sie kann nicht bearbeitet oder die Veröffentlichung rückgängig gemacht werden und wird beim Auswählen einer E-Mail auf einer Journey angezeigt. |
-| **In einer Journey** | Wenn Sie in der Aktion _E-Mail senden_ eine veröffentlichte E-Mail auswählen, wird eine veröffentlichte Kopie erstellt, die zur Journey gehört. Die Kopie ist schreibgeschützt und ändert sich nicht, wenn das Original später dupliziert und überarbeitet wird. |
+| **In einer Journey** | Wenn Sie in einer _Aktion zum Senden einer E-Mail_ eine veröffentlichte E-Mail auswählen, wird eine veröffentlichte Kopie erstellt, die zur Journey gehört. Die Kopie ist schreibgeschützt und ändert sich nicht, wenn das Original später dupliziert und überarbeitet wird. |
 
-Eine E-Mail wird beim Veröffentlichen von Entwurf in Veröffentlichung verschoben. Bei Auswahl für den Aktionsknoten _E-Mail senden_ befindet sich eine Kopie auf der Journey. Um eine veröffentlichte E-Mail zu ändern, [duplizieren](#duplicate-email). Das Duplikat wird als Entwurf mit demselben Inhalt und denselben Einstellungen erstellt.
+Eine E-Mail wird beim Veröffentlichen von Entwurf in Veröffentlichung verschoben. Bei Auswahl für den Aktionsknoten _E-Mail senden_ befindet sich eine Kopie auf der Journey. Um eine veröffentlichte E-Mail zu ändern, [duplizieren Sie sie](#duplicate-email). Das Duplikat wird als Entwurf mit demselben Inhalt und denselben Einstellungen erstellt.
 
 ![E-Mail-Lebenszyklus: Veröffentlichen Sie einen Entwurf, wählen Sie die veröffentlichte E-Mail aus, um eine schreibgeschützte Journey-Kopie zu erstellen, oder duplizieren Sie die veröffentlichte E-Mail, um einen neuen Entwurf zu erstellen.](./assets/email-lifecycle-diagram.svg){width="800" zoomable="yes"}
 
@@ -53,34 +53,34 @@ Der E-Mail-Status bestimmt die Verfügbarkeit der Aktion:
 | Veröffentlichen | Ja, wenn blockierende Warnhinweise aufgelöst werden | Bereits veröffentlicht | Automatisch veröffentlicht |
 | Duplizieren | Ja | Ja | Nein |
 | Umbenennen | Ja | Nein | Nein. Sie benennen die Kopie, wenn Sie sie auswählen. |
-| Löschen | Ja | Nein | Nein. Löschen Sie stattdessen _Knoten_ E-Mail senden“. |
+| Löschen | Ja | Nein | Nein. Löschen Sie stattdessen den Knoten _E-Mail senden_. |
 | In einer Journey auswählen | Nein | Ja | Nicht zutreffend |
 
 ## Voraussetzungen {#before-you-begin}
 
 Stellen Sie sicher, dass Ihre Benutzerrolle die folgenden [Produktberechtigungen](../start/permissions-reference.md) für die von Ihnen ausgeführten Aufgaben enthält:
 
-* **[!UICONTROL B2B-]** anzeigen und **[!UICONTROL B2B-Ordner anzeigen]** - Anzeigen der Programme und Ordner, in denen E-Mails gespeichert sind.
-* **[!UICONTROL B2B-E-Mails anzeigen]** - E-Mail-Nachrichten anzeigen.
-* **[!UICONTROL Verwalten von B2B]** E-Mails - Erstellen, Bearbeiten, Duplizieren, Umbenennen, Löschen und Veröffentlichen von E-Mails.
-* **[!UICONTROL B2B-Personen-Journey verwalten]** - Hinzufügen oder Ersetzen von E-Mail-Aktionen in einer Personen-Journey. Verwenden Sie für schreibgeschützten Zugriff auf Journey „B2B-Personen **[!UICONTROL Journey anzeigen]**.
-* **[!UICONTROL Verwalten des B2B-]**-Erlebnisses - Zugriff auf [!DNL Coworker] zum Personalisieren oder Analysieren einer E-Mail. Für Aktionen in [!DNL Coworker] sind außerdem die entsprechenden E-Mail-Berechtigungen erforderlich.
+* **[!UICONTROL B-Programme anzeigen]** und **[!UICONTROL B-Ordner anzeigen]** — Die Programme und Ordner anzeigen, in denen sich E-Mails befinden.
+* **[!UICONTROL B-E-Mails anzeigen]** - E-Mail-Nachrichten anzeigen.
+* **[!UICONTROL B-E-Mails verwalten]** - E-Mails erstellen, bearbeiten, duplizieren, umbenennen, löschen und veröffentlichen.
+* **[!UICONTROL B2B-Personen-Journey verwalten]** - E-Mail-Aktionen in einer Personen-Journey hinzufügen oder ersetzen. Verwenden Sie **[!UICONTROL B-Personen-Journey anzeigen]**, um schreibgeschützten Zugriff auf Journey zu erhalten.
+* **[!UICONTROL B2B-Gesprächserlebnis verwalten]** - Zugriff auf [!DNL Coworker], um eine E-Mail zu personalisieren oder zu analysieren. Für Aktionen in [!DNL Coworker] sind auch die entsprechenden E-Mail-Berechtigungen erforderlich.
 
 Zusätzliche Berechtigungen sind nur erforderlich, wenn Sie die folgenden Einrichtungs- oder Sendeaufgaben ausführen:
 
 * **[!UICONTROL B2B-Programme verwalten]** - Erstellen Sie ein Programm, wenn noch keines vorhanden ist.
-* **[!UICONTROL B2B-Kanal-Konfigurationen verwalten]** und **[!UICONTROL B2B-E-Mail-Einstellungen anzeigen]** - Erstellen einer E-Mail-Kanal-Konfiguration. Admins benötigen außerdem **[!UICONTROL B2B-E-Mail-Einstellungen verwalten]**, um die Einstellungen für den E-Mail-Versand zu konfigurieren.
+* **[!UICONTROL B-Kanal-Konfigurationen verwalten]** und **[!UICONTROL B-E-Mail-Einstellungen anzeigen]** — Erstellen einer E-Mail-Kanal-Konfiguration. Admins benötigen außerdem **[!UICONTROL Einstellungen für B2B-E-Mails verwalten]**, um die Einstellungen für den E-Mail-Versand zu konfigurieren.
 * **[!UICONTROL B2B-Personen-Journey veröffentlichen]** - Veröffentlichen Sie die Journey, die die E-Mail sendet.
 
 Bevor Sie eine E-Mail erstellen, bestätigen Sie Folgendes:
 
 * E-Mails befinden sich in einem Programm oder einem seiner Ordner. Definieren Sie das Programm, bevor Sie eine E-Mail erstellen. Eine Journey kann nur E-Mails aus ihrem eigenen Programm senden.
-* Um eine E-Mail-Kanal-Konfiguration auszuwählen, verwenden Sie die Registerkarte **[!UICONTROL Aktionen]** . Administratoren verwalten [E-Mail-Kanalkonfiguration](../admin/email-channel-configuration.md).
+* Um eine E-Mail-Kanal-Konfiguration auszuwählen, verwenden Sie die Registerkarte E-Mail **[!UICONTROL Aktionen]**. Administratoren verwalten die Konfiguration von [E-Mail-Kanälen](../admin/email-channel-configuration.md).
 * Sie können so viele E-Mails erstellen, wie Sie innerhalb eines Programms benötigen.
 
 >[!NOTE]
 >
->Wenn Sie zum ersten Mal eine E-Mail senden, stellen Sie sicher, dass [E-Mail-Zustellbarkeit](../start/email-deliverability.md) und der erforderliche [E-Mail-Kanal](../admin/email-channel-configuration.md) konfiguriert sind.
+>Wenn Sie zum ersten Mal eine E-Mail senden, stellen Sie sicher, dass die [E-Mail-Zustellbarkeit](../start/email-deliverability.md) und der erforderliche [E-Mail-Kanal](../admin/email-channel-configuration.md) konfiguriert sind.
 
 <!-- 
 * **Email channel configurations** - Manage the sender identity, reply behavior, marketing vs. transactional message types, and tracking.
@@ -97,8 +97,8 @@ Bevor Sie eine E-Mail erstellen, bestätigen Sie Folgendes:
 ## Aktuelle Einschränkungen {#limitations}
 
 * **Testprofile, Inhalt simulieren und Testversand durchführen** sind in der aktuellen Version nicht verfügbar. Litmus-Rendering- und SpamAssassin-basierte Spam-Berichte sind für eine zukünftige Version geplant.
-* **Personalisierung auf Kontoebene und benutzerdefinierte Objektdaten** sind in der aktuellen Version nicht verfügbar. Verwenden von Profilattributen.
-* **Automatisierte Migration von Velocity zu Handlebars** von vorhandenen [!DNL Marketo Engage]-Vorlagen ist auf Anfrage verfügbar.
+* **Personalisierung auf Kontoebene und Daten über benutzerdefinierte Objekte** sind in der aktuellen Version nicht verfügbar. Verwenden von Profilattributen.
+* Die automatisierte Migration **von [!DNL Marketo Engage] vorhandenen Vorlagen zu Velocity-Handlebars ist auf Anfrage verfügbar.**
 * **E-Mail-Kommentare und Zusammenarbeit** (Inline-Kommentare, @mentions, Workflow für die Überprüfung von Anfragen) sind für eine zukünftige Version geplant.
 * Integrationen von **AEM Assets, AEM-Inhaltsfragmenten und Adobe Express** sind für eine zukünftige Version geplant.
 
@@ -114,37 +114,37 @@ Bevor Sie E-Mails für Personen-Journey erstellen und E-Mail-Inhalte verfassen, 
 | **_[Vorlage](../content/templates.md)_** | Ein wiederverwendbares E-Mail-Layout, das zum Erstellen einer neuen E-Mail verfügbar ist. Dabei kann es sich entweder um eine integrierte Beispielvorlage handeln, die von Adobe bereitgestellt wird, oder um eine benutzerdefinierte Vorlage, die von Ihrem Team erstellt wurde. |
 | **_[Visuelles Fragment](../content/fragments.md)_** | Ein wiederverwendbarer Inhaltsblock (z. B. Kopf- und Fußzeile, CTA, Haftungsausschluss), der in mehrere E-Mails eingefügt werden kann. Beim Aktualisieren eines Fragments wird die Änderung an jede E-Mail weitergegeben, die es verwendet. |
 | **_[Design](../content/email-authoring.md#design-from-scratch)_** | Eine wiederverwendbare Stilvorgabe (Farben, Typografie, Abstände, Schaltflächenstile), die auf eine E-Mail angewendet wird. |
-| **_[Personalization-Token](../content/personalization-expressions.md)_** | Ein Handlebars-Ausdruck, z. B. `{{profile.firstName}}`, wird zum Sendezeitpunkt mithilfe der Profildaten jedes Empfängers aufgelöst. |
+| **_[Personalization-Token](../content/personalization-expressions.md)_** | Ein Handlebars-Ausdruck - z. B. `{{profile.firstName}}` - wird zum Sendezeitpunkt mithilfe der Profildaten jedes Empfängers aufgelöst. |
 | **_[Eigenständige E-Mail](#lifecycle)_** | Ein E-Mail-Asset, das unabhängig von einer Journey vorhanden ist. Er wird in einem Programm oder einem seiner Ordner erstellt und wechselt von Entwurf zu Veröffentlichung. |
-| **_[E-Mail-Typ](#email-types)_** | Die Klassifizierung, die Sie beim Erstellen einer E-Mail **[!UICONTROL (Marketing]** oder **[!UICONTROL Transaktion]** auswählen. Er gibt [!DNL Marketo Optimizer] Aufschluss darüber, wie die Nachricht zum Zweck des Einverständnisses zu behandeln ist. |
+| **_[E-Mail-Typ](#email-types)_** | Die Klassifizierung, die Sie beim Erstellen einer E-Mail auswählen, **[!UICONTROL Marketing]** oder **[!UICONTROL Transaktion]**. Sie teilt [!DNL Marketo Optimizer] mit, wie die Nachricht zum Zweck des Einverständnisses zu behandeln ist. |
 | **_[Aktion „E-Mail senden“](./action-nodes.md#add-an-action-node)_** | Der Journey-Aktionsknoten, der eine Kanalkonfiguration und E-Mail-Inhalt zum Versand einer E-Mail verwendet. |
 
 ## E-Mail-Typen {#email-types}
 
-Wenn Sie eine E-Mail erstellen, wählen Sie ihren Typ aus. Der Typ sagt [!DNL Marketo Optimizer], wie die Nachricht für Einverständniszwecke behandelt wird. Wählen Sie daher die Nachricht aus, die dem Grund entspricht, warum Sie sie senden.
+Wenn Sie eine E-Mail erstellen, wählen Sie ihren Typ aus. Der Typ teilt [!DNL Marketo Optimizer] mit, wie die Nachricht zum Zweck des Einverständnisses zu behandeln ist. Wählen Sie daher die Nachricht aus, die dem Grund entspricht, warum Sie sie senden.
 
 | Typ | Verwenden von für |
 | ---- | ------- |
 | **[!UICONTROL Marketing]** | Werbebotschaften, z. B. eine Ankündigung zum Produktstart, ein Newsletter oder eine Ereigniseinladung. |
 | **[!UICONTROL Transaktion]** | Operative Nachrichten, die eine Person aufgrund von etwas erwartet, das sie getan hat, z. B. eine Bestellung, Registrierung oder Versandbestätigung. |
 
-Der Typ wird als E-Mail **[!UICONTROL Kategorie]** auf der Registerkarte **[!UICONTROL Eigenschaften]** angezeigt.
+Der Typ wird als E-Mail-Adresse **[!UICONTROL Kategorie]** auf der Registerkarte **[!UICONTROL Eigenschaften]** angezeigt.
 
 ## Erstellen einer E-Mail in der Programmstruktur {#create-email-from-programs}
 
 Erstellen Sie eine E-Mail in einem Programm oder Ordner, um sie unabhängig von einer Journey zu erstellen.
 
-1. Erweitern Sie in der linken Navigation **[!UICONTROL Marketing-]**) und wählen Sie **[!UICONTROL Programme]**.
+1. Erweitern Sie in der linken Navigation **[!UICONTROL Marketing-Verwaltung]** und wählen Sie **[!UICONTROL Programme]** aus.
 
 1. Klicken Sie in der Programmstruktur auf das Symbol _Mehr_ (**…**) neben dem Programm oder Ordner, in dem die E-Mail erstellt werden soll, und wählen Sie **[!UICONTROL E-Mail erstellen]**.
 
-   ![E-Mail über die Programmstruktur erstellen](./assets/email-create-from-programs-tree.png){width="400"}
+   ![E-Mail aus der Programmstruktur erstellen](./assets/email-create-from-programs-tree.png){width="400"}
 
-1. Füllen _[!UICONTROL Dialogfeld „E-Mail]_&quot; die folgenden Felder aus:
+1. Füllen Sie im Dialogfeld _[!UICONTROL E-Mail erstellen]_ die folgenden Felder aus:
 
-   * **[!UICONTROL Parent]** - (Erforderlich) Das Programm oder der Ordner, in dem die E-Mail gespeichert wird. Es ist auf das Programm festgelegt, von dem aus Sie gestartet haben, und Sie können es in ein anderes Programm oder in einen der Programmordner ändern.
+   * **[!UICONTROL Übergeordnet]** - (Erforderlich) Das Programm oder der Ordner, in dem die E-Mail gespeichert wird. Es ist auf das Programm festgelegt, von dem aus Sie gestartet haben, und Sie können es in ein anderes Programm oder in einen der Programmordner ändern.
 
-   * **[!UICONTROL E-Mail-]**: Wählen Sie **[!UICONTROL Marketing]** oder **[!UICONTROL Transaktion]** (siehe [E-Mail-Typen](#email-types)).
+   * **[!UICONTROL E-Mail-Typ]** - Wählen Sie **[!UICONTROL Marketing]** oder **[!UICONTROL Transaktion]** (siehe [E-Mail-Typen](#email-types)).
 
    * **[!UICONTROL Name]** - (Erforderlich) Geben Sie einen Namen ein, der die E-Mail in der Programmstruktur identifiziert.
 
@@ -156,27 +156,27 @@ Erstellen Sie eine E-Mail in einem Programm oder Ordner, um sie unabhängig von 
 
 Die E-Mail wird in einer eigenen Registerkarte geöffnet und unter dem Programm in der Programmstruktur als Entwurf angezeigt. Solange eine E-Mail geöffnet ist, werden alle [!DNL Coworker] Eingabeaufforderungen auf diese E-Mail angewendet.
 
-Richten Sie [die E-Mail ein](#define-email-properties), [lösen Sie alle Warnhinweise](#alerts) und [veröffentlichen Sie sie](#publish-email).
+Als Nächstes [richten Sie die E-Mail ein](#define-email-properties), [lösen Sie alle Warnhinweise](#alerts) und [veröffentlichen Sie sie](#publish-email).
 
 ### Definieren von E-Mail-Eigenschaften und -Aktionen {#define-email-properties}
 
-Ein E-Mail-Entwurf hat drei Registerkarten **[!UICONTROL „Eigenschaften]**, **[!UICONTROL Aktionen]** und **[!UICONTROL Inhalt]**. Ordnen Sie sie an, und speichern Sie dann Ihre Änderungen. Die E-Mail-Seite wird geöffnet, wenn Sie eine E-Mail in der Programmstruktur erstellen. Um einen Entwurf später zu öffnen, wählen Sie die E-Mail in der Programmstruktur aus.
+Ein E-Mail-Entwurf hat drei Registerkarten: **[!UICONTROL Eigenschaften]**, **[!UICONTROL Aktionen]** und **[!UICONTROL Inhalt]**. Ordnen Sie sie an, und speichern Sie dann Ihre Änderungen. Die E-Mail-Seite wird geöffnet, wenn Sie eine E-Mail in der Programmstruktur erstellen. Um einen Entwurf später zu öffnen, wählen Sie die E-Mail in der Programmstruktur aus.
 
 #### Vervollständigen Sie die Registerkarten Eigenschaften und Aktionen . {#properties-actions-tabs}
 
-1. (Optional) Geben Sie auf der **[!UICONTROL Eigenschaften]** eine **[!UICONTROL Beschreibung]** und alle anderen beschreibenden Informationen ein, die Sie für die E-Mail erfassen möchten.
+1. (Optional) Geben Sie auf der Registerkarte **[!UICONTROL Eigenschaften]** eine **[!UICONTROL Beschreibung]** und alle anderen beschreibenden Informationen ein, die Sie für die E-Mail erfassen möchten.
 
-   ![Registerkarte E-Mail-Eigenschaften](./assets/email-properties-tab.png){width="800" zoomable="yes"}
+   Registerkarte ![E-Mail-Eigenschaften](./assets/email-properties-tab.png){width="800" zoomable="yes"}
 
-1. Wählen Sie die Registerkarte **[!UICONTROL Aktionen]** und füllen Sie die Funktionseinstellungen für die E-Mail aus:
+1. Wählen Sie die Registerkarte **[!UICONTROL Aktionen]** aus und füllen Sie die Funktionseinstellungen für die E-Mail aus:
 
-   * **[!UICONTROL E]** Mail: Wählen oder erstellen Sie eine **[!UICONTROL E-Mail-Kanalkonfiguration]**, um sie zu verwenden.
+   * **[!UICONTROL E-Mail]** - Wählen oder erstellen Sie eine **[!UICONTROL E-Mail-Kanal-Konfiguration]**, die verwendet werden soll.
 
-     Hierbei handelt es sich um den wiederverwendbaren Satz von E-Mail-Versandeinstellungen, der die Absenderidentität, die Antwortadresse, die Subdomain, den IP-Pool, den E-Mail-Typ (Marketing oder Transaktion) und das Tracking definiert. Klicken Sie auf _Anzeigen_-Symbol, um die Einstellungen für die ausgewählte Konfiguration zu überprüfen.
+     Hierbei handelt es sich um den wiederverwendbaren Satz von E-Mail-Versandeinstellungen, der die Absenderidentität, die Antwortadresse, die Subdomain, den IP-Pool, den E-Mail-Typ (Marketing oder Transaktion) und das Tracking definiert. Klicken Sie auf das Symbol _Anzeigen_, um die Einstellungen für die ausgewählte Konfiguration zu überprüfen.
 
-     Administratoren erstellen Konfigurationen in [E-Mail-Kanalkonfiguration](../admin/email-channel-configuration.md).
+     Administratoren erstellen Konfigurationen in der Konfiguration [E-Mail-Kanal](../admin/email-channel-configuration.md).
 
-   * **[!UICONTROL Geschäftsregeln]** - (Optional) Wenden Sie Begrenzungs- oder Ruhezeitenregeln auf Ihre E-Mail-Aktion an, indem Sie einen Regelsatz auswählen.
+   * **[!UICONTROL Geschäftsregeln]** - (Optional) Wenden Sie Begrenzungs- oder Ruhezeitregeln auf Ihre E-Mail-Aktion an, indem Sie einen Regelsatz auswählen.
 
      Weitere Informationen zu Geschäftsregeln und zum Definieren und Aktivieren von Regelsätzen für die Kanalkommunikation finden Sie unter [_Geschäftsregeln_](../admin/business-rules.md).
 
@@ -186,33 +186,33 @@ Ein E-Mail-Entwurf hat drei Registerkarten **[!UICONTROL „Eigenschaften]**, **
 
 #### Hinzufügen der Betreffzeile und des Inhalts {#content-tab}
 
-1. Klicken Sie **[!UICONTROL Inhalt bearbeiten]** oder wählen Sie die Registerkarte **[!UICONTROL Inhalt]** aus.
+1. Klicken Sie auf **[!UICONTROL Inhalt bearbeiten]**, oder wählen Sie die Registerkarte **[!UICONTROL Inhalt]** aus.
 
-   ![Registerkarte E-Mail-Inhalt](./assets/email-content-tab.png){width="500" zoomable="yes"}
+   ![Registerkarte „E-Mail-Inhalt“](./assets/email-content-tab.png){width="500" zoomable="yes"}
 
-1. Geben Sie **[!UICONTROL Text „Betreffzeile]** ein, den Sie im Feld Betreff für die E-Mail anzeigen möchten.
+1. Geben Sie den Text der **[!UICONTROL Betreffzeile]** ein, den Sie im Feld „Betreff“ für die E-Mail anzeigen möchten.
 
    Die Betreffzeile ist erforderlich.
 
-   Klicken Sie auf das _Personalisieren_-Symbol ( ![Personalisieren-Symbol](../assets/do-not-localize/icon-personalize.svg) ), um ein Personalisierungs-Token in diesem Feld zu verwenden.
+   Klicken Sie auf das Symbol _Personalisieren_ ( ![Personalisieren-Symbol](../assets/do-not-localize/icon-personalize.svg) ), um ein Personalisierungs-Token in dem Feld zu verwenden.
 
 1. (Optional) Aktivieren Sie das Kontrollkästchen **[!UICONTROL Größe der HTML optimieren]**, um die Größe Ihrer E-Mail-HTML während des Veröffentlichungsprozesses zu reduzieren.
 
-   Dadurch wird verhindert, dass E-Mails in Clients wie Gmail abgeschnitten werden. Gmail kürzt Nachrichten mit einer Größe von mehr als 100 KB. Weitere Informationen finden [_unter „Optimieren der E_](#optimize-html-size) Mail-HTML-Größe“.
+   Dadurch wird verhindert, dass E-Mails in Clients wie Gmail abgeschnitten werden. Gmail kürzt Nachrichten mit einer Größe von mehr als 100 KB. Weitere Informationen finden Sie unter [_Größe der E-Mail-HTML optimieren_](#optimize-html-size).
 
-1. Klicken Sie auf **[!UICONTROL E-Mail-]** bearbeiten), um auf die visuellen Design-Tools zuzugreifen und mit der [Erstellung Ihres Inhalts](../content/email-authoring.md) zu beginnen.
+1. Klicken Sie auf **[!UICONTROL E-Mail-Textkörper bearbeiten]**, um auf die visuellen Design-Tools zuzugreifen und mit der Erstellung von [ Inhalten zu beginnen](../content/email-authoring.md).
 
-   Alternativ können Sie auf **[!UICONTROL Code-Editor]** klicken, um Ihren eigenen Inhalt im HTML-Format zu codieren. Wenn Sie über HTML verfügen, das Sie für Ihr E-Mail-Design wiederverwenden können, können Sie es kopieren und in den Editor einfügen.
+   Alternativ können Sie auf **[!UICONTROL Code-Editor]** klicken, um Ihren eigenen Inhalt im Nur-HTML-Format zu codieren. Wenn Sie über HTML verfügen, das Sie für Ihr E-Mail-Design wiederverwenden können, können Sie es in den Editor einfügen.
 
 ### Prüfen von Warnhinweisen {#alerts}
 
-Die **[!UICONTROL Warnhinweise]** in der E-Mail-Kopfzeile zeigt an, wie viele Probleme [!DNL Adobe Marketo Optimizer] gefunden hat. Klicken Sie darauf, um die Liste anzuzeigen.
+Die Schaltfläche **[!UICONTROL Warnhinweise]** in der E-Mail-Kopfzeile gibt an, wie viele Probleme [!DNL Adobe Marketo Optimizer] gefunden wurden. Klicken Sie darauf, um die Liste anzuzeigen.
 
 ![Sperren von Warnhinweisen für E-Mail-Entwürfe](./assets/email-alerts-blocking.png){width="450"}
 
 Warnhinweise gibt es in zwei Arten:
 
-* **Blockierungsprobleme** - Während eines dieser Probleme weiterhin besteht, ist **[!UICONTROL Veröffentlichen]** nicht verfügbar und das E-Mail-_Mehr_-Menü zeigt **[!UICONTROL E-Mail-Warnungen zur Veröffentlichung auflösen]**. Beheben Sie alle Blockierungsprobleme, bevor Sie die E-Mail veröffentlichen.
+* **Probleme blockieren** - Während eines dieser Probleme weiterhin besteht, ist **[!UICONTROL Veröffentlichen]** nicht verfügbar und das Menü _Mehr_ der E-Mail zeigt **[!UICONTROL E-Mail-Warnungen zur Veröffentlichung auflösen]**. Beheben Sie alle Blockierungsprobleme, bevor Sie die E-Mail veröffentlichen.
 
   Zu den Beispielen gehören:
 
@@ -220,7 +220,7 @@ Warnhinweise gibt es in zwei Arten:
   * Betreffzeile fehlt
   * E-Mail-Inhalt ist leer
 
-* **Warnungen** - Diese Hinweise machen Dinge deutlich, die es wert sind, überprüft zu werden, verhindern jedoch nicht, dass Sie veröffentlichen. Eine E-Mail kann einen Warnhinweis anzeigen und dennoch veröffentlicht werden, wenn es sich bei den verbleibenden Warnhinweisen um Warnungen handelt.
+* **Warnungen** - Diese Informationen weisen auf Dinge hin, die es wert sind, überprüft zu werden, hindern Sie jedoch nicht daran, sie zu veröffentlichen. Eine E-Mail kann einen Warnhinweis anzeigen und dennoch veröffentlicht werden, wenn es sich bei den verbleibenden Warnhinweisen um Warnungen handelt.
 
   Zu den Beispielen gehören:
 
@@ -231,35 +231,35 @@ Warnhinweise gibt es in zwei Arten:
 
 ## Verwalten von E-Mails in der Programmstruktur {#manage-emails}
 
-E-Mails werden in der Programmstruktur mit einem Umschlagsymbol angezeigt. Ein roter Umschlag markiert einen Entwurf. Ein grüner Umschlag markiert eine veröffentlichte E-Mail. Klicken Sie auf das _Mehr_-Symbol (**…**) neben einer E-Mail zur Verwaltung.
+E-Mails werden in der Programmstruktur mit einem Umschlagsymbol angezeigt. Ein roter Umschlag markiert einen Entwurf. Ein grüner Umschlag markiert eine veröffentlichte E-Mail. Klicken Sie auf das Symbol _Mehr_ (**…**) neben einer E-Mail zur Verwaltung.
 
-![E-Mail-Menü Mehr in der Programmstruktur](./assets/email-tree-more-menu.png){width="400"}
+![Menü „E-Mail an mehr“ in der Programmstruktur](./assets/email-tree-more-menu.png){width="400"}
 
-Das Menü für E-Mail-Entwürfe **[!UICONTROL &quot;]**&quot;, **[!UICONTROL E-Mail]**, **[!UICONTROL E-Mail analysieren]**, **[!UICONTROL Duplizieren]**, **[!UICONTROL Umbenennen]** und **[!UICONTROL Löschen]**.
+Das Menü für einen E-Mail-Entwurf umfasst **[!UICONTROL Veröffentlichen]**, **[!UICONTROL E-Mail personalisieren]**, **[!UICONTROL E-Mail analysieren]**, **[!UICONTROL Duplizieren]**, **[!UICONTROL Umbenennen]** und **[!UICONTROL Löschen]**.
 
-Bei veröffentlichten E **[!UICONTROL Mails ist]** Option „Duplizieren“.
+Für eine veröffentlichte E-Mail ist **[!UICONTROL Duplizieren]** die einzige Option.
 
 ### E-Mail personalisieren und analysieren {#personalize-analyze}
 
 Während eine E-Mail ein Entwurf ist, enthält ihr Menü _Mehr_ zwei Inhalts-Tools. Führen Sie sie vor der Veröffentlichung aus, da eine veröffentlichte E-Mail nicht geändert werden kann.
 
-* **[!UICONTROL E-Mail]** - Öffnet [!DNL Coworker] mit geladener E-Mail. Um der E-Mail personalisierten Inhalt hinzuzufügen, beschreiben Sie die Zielgruppe. Weitere [_finden Sie unter „E-Mail-_](../agents/personalize-content.md) personalisieren“.
+* **[!UICONTROL E-Mail personalisieren]** - Öffnet [!DNL Coworker] mit geladener E-Mail. Um der E-Mail personalisierten Inhalt hinzuzufügen, beschreiben Sie die Zielgruppe. Weitere Informationen finden Sie unter [_Personalisieren von E-Mail-Inhalten nach Persona_](../agents/personalize-content.md).
 
-  ![Personalisieren von E-Mails in Kollegen](./assets/email-personalize-coworker.png){width="700" zoomable="yes"}
+  ![E-Mail in Kollegen personalisieren](./assets/email-personalize-coworker.png){width="700" zoomable="yes"}
 
-* **[!UICONTROL E-Mail analysieren]** - Prüft den bereits erstellten Inhalt. Siehe [Analysieren einer vorhandenen E-Mail](../agents/personalize-content.md#analyze-existing-email).
+* **[!UICONTROL E-Mail analysieren]** - Prüft den bereits erstellten Inhalt. Siehe [Vorhandene E-Mail analysieren](../agents/personalize-content.md#analyze-existing-email).
 
 ### Veröffentlichen einer E-Mail {#publish-email}
 
-Veröffentlichen Sie eine E-Mail, wenn sie zum Senden bereit ist. Wenn Sie eine E-Mail in einer Journey auswählen[&#x200B; werden nur veröffentlichte E](#add-email-from-journey)Mails aufgelistet.
+Veröffentlichen Sie eine E-Mail, wenn sie zum Senden bereit ist. Wenn Sie eine E-Mail in einer Journey [ auswählen, werden nur veröffentlichte E-Mails aufgelistet](#add-email-from-journey).
 
-1. Stellen Sie sicher, dass die E-Mail nicht blockiert [Warnhinweise](#alerts).
+1. Stellen Sie sicher, dass die E-Mail keine [Warnungen](#alerts) blockiert.
 
-1. Klicken Sie in der Programmstruktur auf das Symbol _Mehr_ (**…**) klicken Sie neben der E-Mail auf **[!UICONTROL Veröffentlichen]**.
+1. Klicken Sie in der Programmstruktur auf das Symbol _Mehr_ (**…**) neben der E-Mail und wählen Sie **[!UICONTROL Veröffentlichen]**.
 
 1. Klicken Sie im Bestätigungsdialogfeld _[!UICONTROL E-Mail veröffentlichen]_ auf **[!UICONTROL Veröffentlichen]**.
 
-   ![Dialogfeld „E-Mail veröffentlichen](./assets/email-publish-dialog.png){width="400"}
+   ![Dialogfeld „E-Mail veröffentlichen“](./assets/email-publish-dialog.png){width="400"}
 
 Das E-Mail-Symbol wird grün. Wenn Sie die E-Mail auswählen, wird sie in einer schreibgeschützten Ansicht geöffnet, in der ihr Inhalt, ihre Eigenschaften und ihre Aktionen zusammengefasst sind.
 
@@ -267,19 +267,19 @@ Das E-Mail-Symbol wird grün. Wenn Sie die E-Mail auswählen, wird sie in einer 
 
 >[!IMPORTANT]
 >
->Die Veröffentlichung ist dauerhaft. Eine veröffentlichte E-Mail kann nicht bearbeitet, umbenannt, gelöscht oder an den Entwurf zurückgegeben werden. Um Änderungen vorzunehmen, [&#x200B; Sie die E-Mail &#x200B;](#duplicate-email).
+>Die Veröffentlichung ist dauerhaft. Eine veröffentlichte E-Mail kann nicht bearbeitet, umbenannt, gelöscht oder an den Entwurf zurückgegeben werden. Um Änderungen vorzunehmen, [duplizieren Sie die E-Mail](#duplicate-email).
 
 ### Duplizieren einer E-Mail {#duplicate-email}
 
 Um eine veröffentlichte E-Mail zu ändern, duplizieren Sie sie. Um eine Variante auszuprobieren, ohne das Original zu ändern, können Sie auch einen Entwurf duplizieren.
 
-1. Klicken Sie in der Programmstruktur auf das Symbol _Mehr_ (**…**) klicken Sie neben der E-Mail auf **[!UICONTROL Duplizieren]**.
+1. Klicken Sie in der Programmstruktur auf das Symbol _Mehr_ (**…**) neben der E-Mail und wählen Sie **[!UICONTROL Duplizieren]**.
 
-1. Ändern Sie im Dialogfeld _[!UICONTROL E-]_ duplizieren **[!UICONTROL bei]** den Namen .
+1. Ändern Sie im Dialogfeld _[!UICONTROL E-Mail duplizieren]_ bei Bedarf den **[!UICONTROL Namen]**.
 
-   Standardmäßig wird der ursprüngliche Name verwendet, gefolgt von `_copy`. Fügen Sie optional eine &quot;**[!UICONTROL &quot;]**.
+   Standardmäßig wird der ursprüngliche Name gefolgt von `_copy` verwendet. Fügen Sie optional eine **[!UICONTROL Beschreibung]** hinzu.
 
-   ![Dialogfeld „E-Mail duplizieren](./assets/email-duplicate-dialog.png){width="400"}
+   ![Dialogfeld „E-Mail duplizieren“](./assets/email-duplicate-dialog.png){width="400"}
 
 1. Klicken Sie auf **[!UICONTROL Duplizieren]**.
 
@@ -287,21 +287,30 @@ Das Duplikat wird als Entwurf mit demselben Inhalt und denselben Einstellungen e
 
 ## Hinzufügen einer E-Mail zu einer Journey {#add-email-from-journey}
 
-Um eine E-Mail zu senden, fügen Sie sie einer Journey im selben Programm hinzu. Wenn Sie eine E-Mail auswählen, erstellt [!DNL Marketo Optimizer] eine Kopie davon für diese Journey und veröffentlicht die Kopie automatisch. E-Mails stammen aus der Programmstruktur. [Erstellen und veröffentlichen Sie die E-Mail](#create-email-from-programs) zuerst.
+Um eine E-Mail zu senden, fügen Sie sie einer Journey im selben Programm hinzu. Wenn Sie eine E-Mail auswählen, erstellt [!DNL Marketo Optimizer] eine Kopie davon für diese Journey und veröffentlicht die Kopie automatisch. E-Mails stammen aus der Programmstruktur. Erstellen und veröffentlichen Sie daher zuerst [die E-Mail](#create-email-from-programs).
 
-Sie können dieselbe E-Mail in mehreren Journey verwenden. Jedes Mal, wenn Sie sie auswählen, wird eine separate Kopie für diese Journey erstellt, und Sie können jeder Kopie einen eindeutigen Namen geben.
+Sie können dieselbe E-Mail in mehreren Journey verwenden. Jedes Mal, wenn Sie sie auswählen, wird eine separate Kopie für diese Journey erstellt, und Sie können jeder Kopie einen eindeutigen Namen zuweisen.
 
 ### E-Mail für die Aktion „E-Mail senden“ auswählen {#select-email-in-journey}
 
-1. Öffnen Sie die Journey und wählen Sie einen Knoten [_Aktion ausführen_ aus oder fügen Sie ihn &#x200B;](action-nodes.md#add-an-action-node).
+1. Öffnen Sie die Journey und wählen Sie einen [_Knoten ausführen_ aus oder fügen Sie ihn hinzu](action-nodes.md#add-an-action-node).
 
-1. Wählen _[!UICONTROL in „Aktion]_&quot; die Option **[!UICONTROL E-Mail senden]**.
+1. Wählen Sie in _[!UICONTROL Aktion auswählen]_ **[!UICONTROL E-Mail senden]**.
 
-1. Wählen _[!UICONTROL unter]_ E-Mail-Quelle“ eine der folgenden Optionen:
+1. Wählen Sie unter _[!UICONTROL E-Mail-Quelle]_ eine der folgenden Optionen:
 
    * **[!UICONTROL E-Mail aus der Programmstruktur auswählen]** - Wählen Sie diese Option, um eine veröffentlichte E-Mail aus dem Programm oder seinen Ordnern von Journey zu verwenden.
 
-   * **[!UICONTROL Verwenden einer von KI personalisierten E-]** - Wählen Sie diese Option, um eine von KI generierte E-Mail zu verwenden. Diese E-Mails sind so optimiert, dass KI-unterstützte Posteingangskunden ihre Zusammenfassungen und Antworten in Ihren Angeboten und Aktionsaufrufen vermitteln.
+   * **[!UICONTROL KI-personalisierte E-Mail verwenden]** - Wählen Sie diese Option, um eine von KI generierte E-Mail zu verwenden. In der E-Mail werden personabasierte Varianten als bedingte Inhalte gebündelt, sodass jeder Empfänger automatisch die Version erhält, die seiner Persona entspricht, wenn die Journey sie sendet.
+
+   Die beiden E-Mail-Quellen funktionieren in einer Journey unterschiedlich:
+
+   | | E-Mail aus der Programmstruktur | KI-personalisierte E-Mail |
+   | --- | --- | --- |
+   | Auswahl | _[!UICONTROL Dialogfeld „E-Mail auswählen]_&quot;, in dem veröffentlichte E-Mails aus dem Programm und den zugehörigen Ordnern aufgelistet werden | _[!UICONTROL Wählen Sie ein von KI generiertes E-Mail-Dialogfeld]_, in dem in der KI-Bibliothek gespeicherte E-Mails aufgelistet sind. |
+   | Kanalkonfiguration | In der ausgewählten E-Mail definiert | Auf der Registerkarte **[!UICONTROL Aktionen]** ausgewählt, nachdem Sie auf **[!UICONTROL E-Mail bearbeiten]** geklickt haben |
+   | Veröffentlichung läuft | Sobald Sie sie auswählen | Beim Veröffentlichen der Journey |
+   | Wird bearbeitet | Schreibgeschützt | Bearbeitbar mit **[!UICONTROL E-Mail bearbeiten]**, bis die Journey veröffentlicht wird |
 
    ![Aktion durchführen - E-Mail-Quelle](./assets/person-action-node-email-source.png){width="600"}
 
@@ -309,25 +318,25 @@ Sie können dieselbe E-Mail in mehreren Journey verwenden. Jedes Mal, wenn Sie s
 
 1. Klicken Sie auf **[!UICONTROL E-Mail auswählen]**.
 
-   * **_Program tree email:_** Suchen und wählen Sie im Dialogfeld _[!UICONTROL E-Mail]_ auswählen) die E-Mail aus.
+   * **_Programmbaum-E-Mail:_** Suchen Sie im Dialogfeld _[!UICONTROL E-Mail auswählen]_ die E-Mail und wählen Sie sie aus.
 
-     Verwenden Sie **[!UICONTROL E-Mail]**, um bei Bedarf zu filtern. Wählen Sie eine E-Mail in der Liste aus, um eine Vorschau anzuzeigen, und überprüfen Sie die Betreffzeile.
+     Verwenden Sie **[!UICONTROL E-Mail durchsuchen]**, um bei Bedarf zu filtern. Wählen Sie eine E-Mail in der Liste aus, um eine Vorschau anzuzeigen, und überprüfen Sie die Betreffzeile.
 
-     ![Dialogfeld „E-Mail auswählen“](./assets/email-select-dialog.png){width="600" zoomable="yes"}
+     ![E-Mail-Dialogfeld auswählen](./assets/email-select-dialog.png){width="600" zoomable="yes"}
 
      >[!NOTE]
      >
-     >In diesem Dialogfeld werden nur veröffentlichte E-Mails aus dem Journey-Programm und den zugehörigen Ordnern aufgelistet. Entwürfe werden erst angezeigt, wenn Sie [veröffentlichen](#publish-email). Wenn eine E-Mail nicht angezeigt wird, überprüfen Sie, ob sie ein veröffentlichtes (grünes Symbol) enthält und sich im richtigen Programm befindet.
+     >In diesem Dialogfeld werden nur veröffentlichte E-Mails aus dem Journey-Programm und den zugehörigen Ordnern aufgelistet. Entwürfe werden erst angezeigt, nachdem Sie [sie veröffentlicht haben](#publish-email). Wenn eine E-Mail nicht angezeigt wird, überprüfen Sie, ob sie ein veröffentlichtes (grünes Symbol) enthält und sich im richtigen Programm befindet.
 
-     Geben **[!UICONTROL unter]** den Namen ein, den die E-Mail auf der Journey haben soll.
+     Geben Sie unter **[!UICONTROL Name]** den Namen ein, den die E-Mail auf der Journey haben soll.
 
-     Standardmäßig wird der ursprüngliche Name verwendet, gefolgt von `_copy`. Benennen Sie sie um, damit sie im Kontext der Journey Sinn ergibt.
+     Standardmäßig wird der ursprüngliche Name gefolgt von `_copy` verwendet. Benennen Sie sie um, damit sie im Kontext der Journey Sinn ergibt.
 
-   * **_AI-personalisierte E:_** Mail: Suchen Sie im Dialogfeld _[!UICONTROL KI-generierte E-Mail]_ und wählen Sie die personalisierte E-Mail aus.
+   * **_KI-personalisierte E-Mail:_** Suchen Sie im Dialogfeld _[!UICONTROL KI-generierte E-Mail auswählen]_ die personalisierte E-Mail und wählen Sie sie aus.
 
-     Wählen Sie eine personalisierte E-Mail aus der Liste aus. Im Dialogfeld werden die _KI-personalisierten E-Mails_ aufgeführt, die in der KI-Bibliothek gespeichert sind. Weitere Informationen finden Sie unter Personalisieren von E-Mail-Inhalten nach Persona .
+     Wählen Sie eine personalisierte E-Mail aus der Liste aus. Im Dialogfeld werden die _KI-personalisierten E-Mails_ aufgelistet, die in der KI-Bibliothek gespeichert sind. Informationen zum Abschließen der Einrichtung der E-Mail einschließlich ihrer Kanalkonfiguration finden Sie unter [Gespeicherte Ausgabe und Verwendung auf einer Journey](../agents/personalize-content.md#saved-output).
 
-     ![Wählen Sie ein KI-generiertes E-Mail-Dialogfeld aus](./assets/person-action-node-email-select-ai-generated.png){width="450" zoomable="yes"}
+     ![KI-generierte E-Mail-Dialogfelder auswählen](./assets/person-action-node-email-select-ai-generated.png){width="450" zoomable="yes"}
 
 1. Klicken Sie auf **[!UICONTROL Auswählen]**.
 
@@ -347,9 +356,9 @@ Da die Journey-Kopie schreibgeschützt ist, sollten Sie sie ersetzen, anstatt si
 
 1. [Duplizieren](#duplicate-email) Sie die ursprünglich veröffentlichte E-Mail, nehmen Sie Ihre Änderungen am Entwurf vor und [veröffentlichen Sie sie](#publish-email).
 
-1. Wählen Sie auf der Journey den Knoten _E-Mail senden_ aus und löschen Sie ihn mithilfe des Papierkorbsymbols im Bedienfeld _Aktion_.
+1. Wählen Sie auf der Journey den Knoten _E-Mail senden_ aus und löschen Sie ihn mithilfe des Papierkorbsymbols im Bedienfeld _Aktion durchführen_.
 
-1. Fügen Sie stattdessen eine neue Aktion _E-Mail senden_ hinzu und wählen Sie die aktualisierte E-Mail aus.
+1. Fügen Sie an seiner Stelle eine neue Aktion _E-Mail senden_ hinzu und wählen Sie die aktualisierte E-Mail aus.
 
 ## Optimieren der HTML-Größe von E-Mails {#optimize-html-size}
 
