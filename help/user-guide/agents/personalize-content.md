@@ -71,7 +71,7 @@ Dieser Fluss verfasst eine neue E-Mail und personalisiert sie im selben Gespräc
 
    >[!WARNING]
    >
-   >Während des Authorings sind nur grundlegende Textbearbeitungen inline verfügbar. Für erweiterte Bearbeitungen speichern Sie die E-Mail und öffnen Sie sie im visuellen Design-Bereich [](../content/email-authoring.md).
+   >Während des Authorings sind nur grundlegende Textbearbeitungen inline verfügbar. Für erweiterte Bearbeitungen speichern Sie die E-Mail und öffnen Sie sie im visuellen Design-Bereich [&#128279;](../content/email-authoring.md).
 
 1. **Zielgruppe** in natürlicher Sprache beschreiben.
 
@@ -149,7 +149,7 @@ Wählen Sie **[!UICONTROL E-Mail personalisieren]** aus dem Menü _Mehr_ einer E
 
 ## Gespeicherte Ausgabe in einer Journey verwenden {#saved-output}
 
-Unabhängig davon, von welchem Fluss aus Sie beginnen, erstellt die Personalisierung eine einzelne _KI-personalisierte E-Mail_, die in der KI-Bibliothek gespeichert ist. Die E-Mail enthält [bedingte Inhalte](../content/conditional-content.md) Blöcke, die nach Persona verschlüsselt sind. Um Abschnitte zu bearbeiten, öffnen Sie sie im visuellen Design-Bereich [](../content/email-authoring.md) und um eine Vorschau zur Auflösung der einzelnen Blöcke mit Persona-Schlüssel anzuzeigen, verwenden Sie **[!UICONTROL Inhalt simulieren]**.
+Unabhängig davon, von welchem Fluss aus Sie beginnen, erstellt die Personalisierung eine einzelne _KI-personalisierte E-Mail_, die in der KI-Bibliothek gespeichert ist. Die E-Mail enthält [bedingte Inhalte](../content/conditional-content.md) Blöcke, die nach Persona verschlüsselt sind. Um Abschnitte zu bearbeiten, öffnen Sie sie im visuellen Design-Bereich [&#128279;](../content/email-authoring.md) und um eine Vorschau zur Auflösung der einzelnen Blöcke mit Persona-Schlüssel anzuzeigen, verwenden Sie **[!UICONTROL Inhalt simulieren]**.
 
 Das System fügt einer Journey eine KI-personalisierte E-Mail anders hinzu als eine E-Mail aus der Programmstruktur. Sie wählen es aus der KI-Bibliothek im Knoten _E-Mail senden_ aus, legen eine Kanalkonfiguration fest und es wird veröffentlicht, wenn Sie die Journey veröffentlichen.
 
