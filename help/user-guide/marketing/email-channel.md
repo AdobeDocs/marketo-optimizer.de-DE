@@ -200,7 +200,7 @@ Ein E-Mail-Entwurf hat drei Registerkarten: **[!UICONTROL Eigenschaften]**, **[!
 
    Dadurch wird verhindert, dass E-Mails in Clients wie Gmail abgeschnitten werden. Gmail kürzt Nachrichten mit einer Größe von mehr als 100 KB. Weitere Informationen finden Sie unter [_Größe der E-Mail-HTML optimieren_](#optimize-html-size).
 
-1. Klicken Sie auf **[!UICONTROL E-Mail-Textkörper bearbeiten]**, um auf die visuellen Design-Tools zuzugreifen und mit der Erstellung von [ Inhalten zu beginnen](../content/email-authoring.md).
+1. Klicken Sie auf **[!UICONTROL E-Mail-Textkörper bearbeiten]**, um auf die visuellen Design-Tools zuzugreifen und mit der Erstellung von [&#x200B; Inhalten zu beginnen](../content/email-authoring.md).
 
    Alternativ können Sie auf **[!UICONTROL Code-Editor]** klicken, um Ihren eigenen Inhalt im Nur-HTML-Format zu codieren. Wenn Sie über HTML verfügen, das Sie für Ihr E-Mail-Design wiederverwenden können, können Sie es in den Editor einfügen.
 
@@ -251,7 +251,7 @@ Während eine E-Mail ein Entwurf ist, enthält ihr Menü _Mehr_ zwei Inhalts-Too
 
 ### Veröffentlichen einer E-Mail {#publish-email}
 
-Veröffentlichen Sie eine E-Mail, wenn sie zum Senden bereit ist. Wenn Sie eine E-Mail in einer Journey [ auswählen, werden nur veröffentlichte E-Mails aufgelistet](#add-email-from-journey).
+Veröffentlichen Sie eine E-Mail, wenn sie zum Senden bereit ist. Wenn Sie eine E-Mail in einer Journey [&#x200B; auswählen, werden nur veröffentlichte E-Mails aufgelistet](#add-email-from-journey).
 
 1. Stellen Sie sicher, dass die E-Mail keine [Warnungen](#alerts) blockiert.
 
