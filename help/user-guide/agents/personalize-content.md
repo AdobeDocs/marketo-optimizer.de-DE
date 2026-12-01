@@ -19,9 +19,9 @@ topic_v2:
     internal-label: Personalization
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 2c26dd06e5aad24308b3220ab2e276fbe8773730
+source-git-commit: 48373792b0f62d999a94fdf31977759d0b9c759a
 workflow-type: tm+mt
-source-wordcount: '1440'
+source-wordcount: '1439'
 ht-degree: 0%
 ---
 
@@ -71,7 +71,7 @@ Dieser Fluss verfasst eine neue E-Mail und personalisiert sie im selben Gespräc
 
    >[!WARNING]
    >
-   >Während des Authorings sind nur grundlegende Textbearbeitungen inline verfügbar. Für erweiterte Bearbeitungen speichern Sie die E-Mail und öffnen Sie sie im visuellen Design-Bereich [&#128279;](../content/email-authoring.md).
+   >Während des Authorings sind nur grundlegende Textbearbeitungen inline verfügbar. Für erweiterte Bearbeitungen speichern Sie die E-Mail und öffnen Sie sie im visuellen Design-Bereich [](../content/email-authoring.md).
 
 1. **Zielgruppe** in natürlicher Sprache beschreiben.
 
@@ -147,9 +147,9 @@ Wählen Sie **[!UICONTROL E-Mail personalisieren]** aus dem Menü _Mehr_ einer E
 
 <!-- screenshot: "Personalized variants" grid showing persona cards with subject, headline, body, Preview, and the info-icon insight tooltip -->
 
-## Ausgabe gespeichert und in einem Journey verwendet {#saved-output}
+## Gespeicherte Ausgabe in einer Journey verwenden {#saved-output}
 
-Unabhängig davon, von welchem Fluss aus Sie beginnen, erstellt die Personalisierung eine einzelne _KI-personalisierte E-Mail_, die in der KI-Bibliothek gespeichert ist. Die E-Mail enthält [bedingte Inhalte](../content/conditional-content.md) Blöcke, die nach Persona verschlüsselt sind. Um Abschnitte zu bearbeiten, öffnen Sie sie im visuellen Design-Bereich [&#128279;](../content/email-authoring.md) und um eine Vorschau zur Auflösung der einzelnen Blöcke mit Persona-Schlüssel anzuzeigen, verwenden Sie **[!UICONTROL Inhalt simulieren]**.
+Unabhängig davon, von welchem Fluss aus Sie beginnen, erstellt die Personalisierung eine einzelne _KI-personalisierte E-Mail_, die in der KI-Bibliothek gespeichert ist. Die E-Mail enthält [bedingte Inhalte](../content/conditional-content.md) Blöcke, die nach Persona verschlüsselt sind. Um Abschnitte zu bearbeiten, öffnen Sie sie im visuellen Design-Bereich [](../content/email-authoring.md) und um eine Vorschau zur Auflösung der einzelnen Blöcke mit Persona-Schlüssel anzuzeigen, verwenden Sie **[!UICONTROL Inhalt simulieren]**.
 
 Das System fügt einer Journey eine KI-personalisierte E-Mail anders hinzu als eine E-Mail aus der Programmstruktur. Sie wählen es aus der KI-Bibliothek im Knoten _E-Mail senden_ aus, legen eine Kanalkonfiguration fest und es wird veröffentlicht, wenn Sie die Journey veröffentlichen.
 
